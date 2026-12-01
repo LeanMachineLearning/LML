@@ -75,7 +75,7 @@ jobs:
       - name: Build the referee site
         id: referee
         if: github.event_name == 'push'
-        uses: LeanTrustBuilders/referee-site@v0.14.1
+        uses: LeanTrustBuilders/referee-site@v0.14.6
         with:
           # Two roots: LML and Statlib extracted as one project (Statlib's reviews are filed in
           # LML-evidence); the site itself stays LML's, with what its statements rest on (--modules).
