@@ -60,7 +60,7 @@ jobs:
       # root, so that a review of any Statlib declaration filed in LeanMachineLearning/LML-evidence (the
       # library site, leanmachinelearning.org/library, sends them there) finds it in LML's dataset.
       - name: Build Statlib
-        if: github.event_name == 'push'
+        if: github.event_name != 'pull_request'
         run: lake build Statlib
 
       # The referee site, by referee-site (LeanTrustBuilders). The action extracts the dataset with
@@ -74,8 +74,8 @@ jobs:
       # they were tested with, so this build changes only when the tag here does.
       - name: Build the referee site
         id: referee
-        if: github.event_name == 'push'
-        uses: LeanTrustBuilders/referee-site@v0.14.6
+        if: github.event_name != 'pull_request'
+        uses: LeanTrustBuilders/referee-site@v0.17.0
         with:
           # Two roots: LML and Statlib extracted as one project (Statlib's reviews are filed in
           # LML-evidence); the site itself stays LML's, with what its statements rest on (--modules).
@@ -112,19 +112,19 @@ jobs:
       # `build_docs.sh`. Those steps only ever add, so the order is not load-bearing — but copying
       # last keeps the referee output out of reach of anything else that writes there.
       - name: Add the referee site to the home page
-        if: github.event_name == 'push'
+        if: github.event_name != 'pull_request'
         run: |
           set -euo pipefail
           mkdir -p home_page/exposition
           cp -r "${{ steps.referee.outputs.site }}/." home_page/exposition/
 
       - name: "Upload website (API documentation and home page)"
-        if: github.event_name == 'push'
+        if: github.event_name != 'pull_request'
         uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
         with:
           path: home_page/
 
       - name: Deploy to GitHub Pages
-        if: github.event_name == 'push'
+        if: github.event_name != 'pull_request'
         id: deployment
         uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
