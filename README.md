@@ -1,14 +1,18 @@
 
 <div align="center">
 
-# Lean Machine Learning
+# LMLCore
 
-## The Lean library for machine learning research.
+## The core library of Lean Machine Learning
 
 </div>
 
 
 Website: [https://leanmachinelearning.org/](https://leanmachinelearning.org/)
+
+LMLCore is the core library of Lean Machine Learning, a project that formalizes machine learning theory in Lean.
+The library is small and carefully reviewed. Experts have checked every definition and statement, so you can build on them with confidence.
+Its companion library, [LMLExplore](https://github.com/LeanMachineLearning/LMLExplore), is AI-generated and grows quickly.
 
 ## Goals
 
@@ -20,12 +24,10 @@ Website: [https://leanmachinelearning.org/](https://leanmachinelearning.org/)
 
 ## Contributing
 
-Please see our [contribution guide](CONTRIBUTING.md) and [code of conduct](CODE_OF_CONDUCT.md).
+Please see our [contribution guide](https://leanmachinelearning.org/contribute/#core) and [code of conduct](CODE_OF_CONDUCT.md).
 
-For discussions, you can reach out to us on the [Lean prover Zulip chat](https://leanprover.zulipchat.com/).
-
-You can also see the [roadmap](https://leanmachinelearning.org/roadmap) for ideas on what to work on.
+For discussions, you can reach out to us on the [Lean Machine Learning channel](https://leanprover.zulipchat.com/#narrow/channel/600045-Lean-Machine-Learning) of the Lean Zulip chat.
 
 ## Current state of the library
 
-See the [library overview page](https://leanmachinelearning.org/library/).
+See the [libraries](https://leanmachinelearning.org/library/).
