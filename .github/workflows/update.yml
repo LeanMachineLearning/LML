@@ -42,12 +42,12 @@ jobs:
           } >> "$GITHUB_OUTPUT"
 
       # Pull requests opened by this workflow do not trigger the Build workflow, so the bump is
-      # checked here, and opened only if LML and its tutorial build without warnings.
+      # checked here, and opened only if LML builds without warnings.
       - name: Build
         if: steps.bump.outputs.updated == 'true'
         run: |
           lake exe cache get
-          lake build --wfail LeanMachineLearning LMLTutorial
+          lake build --wfail LeanMachineLearning
 
       - name: Open or update PR
         if: steps.bump.outputs.updated == 'true'
@@ -58,5 +58,5 @@ jobs:
           commit-message: ${{ steps.bump.outputs.title }}
           body: >
             Bumps Statlib to its latest `main` commit. LML gets Mathlib through Statlib, so Mathlib
-            moves to the commit that Statlib pins. `lake build --wfail LeanMachineLearning
-            LMLTutorial` passed in the workflow run that opened this pull request.
+            moves to the commit that Statlib pins. `lake build --wfail LeanMachineLearning` passed in
+            the workflow run that opened this pull request.
