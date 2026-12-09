@@ -92,14 +92,6 @@ jobs:
           check: meaning term
           evidence: LeanMachineLearning/LML-evidence
 
-      # Unconditional, unlike the referee step: on a pull request this is the check that the
-      # tutorial still builds. Placed after the referee step, which extracts the dataset, so that
-      # `home_page/` and `LMLTutorial/_out/` do not exist yet when the dataset records whether the
-      # tree was clean.
-      - name: Build Verso Documentation
-        run: |
-          ./scripts/build_docs.sh
-
       - name: Build API documentation
         uses: leanprover-community/docgen-action@7b5b9a1822650bd45aaeb4182d94bceba2030f89 # 2026-04-14
         with:
@@ -108,9 +100,9 @@ jobs:
           build-page: false
           deploy: false
 
-      # After the docs step, which writes into the same folder alongside `tutorial/` from
-      # `build_docs.sh`. Those steps only ever add, so the order is not load-bearing — but copying
-      # last keeps the referee output out of reach of anything else that writes there.
+      # After the docs step, which writes into the same folder. That step only ever adds, so the
+      # order is not load-bearing — but copying last keeps the referee output out of reach of
+      # anything else that writes there.
       - name: Add the referee site to the home page
         if: github.event_name != 'pull_request'
         run: |
