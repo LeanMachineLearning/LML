@@ -18,12 +18,6 @@ namespace MeasureTheory.Measure
 
 variable {α β : Type*} {mα : MeasurableSpace α} {mβ : MeasurableSpace β} {κ η : Kernel α β}
 
-lemma dirac_compProd [IsSFiniteKernel κ] (a : α) :
-    Measure.dirac a ⊗ₘ κ = (κ a).map (Prod.mk a) := by
-  ext s hs
-  rw [Measure.compProd_apply hs, lintegral_dirac' _ (Kernel.measurable_kernel_prodMk_left hs),
-    Measure.map_apply measurable_prodMk_left hs]
-
 section Prod
 
 variable {γ : Type*} {mγ : MeasurableSpace γ}

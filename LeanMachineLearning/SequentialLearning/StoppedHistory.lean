@@ -61,19 +61,19 @@ lemma measurable_sigmaHistory (n : ℕ) : Measurable (sigmaHistory O X Y n) :=
 
 @[fun_prop]
 lemma measurable_hittingAfter_sigmaHistory (hS : MeasurableSet S) :
-    Measurable (hittingAfter (sigmaHistory O X Y) S 0) := by
+    Measurable (fun ω ↦ Function.hittingAfter (sigmaHistory O X Y · ω) S 0) := by
   refine measurable_to_countable' fun x ↦ ?_
   induction x with
   | top =>
-    have : hittingAfter (sigmaHistory O X Y) S 0 ⁻¹' {⊤} =
-        ⋂ n, sigmaHistory O X Y n ⁻¹' Sᶜ := by ext; simp [hittingAfter_eq_top_iff]
+    have : (fun ω ↦ Function.hittingAfter (sigmaHistory O X Y · ω) S 0) ⁻¹' {⊤} =
+        ⋂ n, sigmaHistory O X Y n ⁻¹' Sᶜ := by ext; simp [Function.hittingAfter_eq_top_iff]
     rw [this]
     exact MeasurableSet.iInter fun n ↦ measurable_sigmaHistory hO hX hY n hS.compl
   | coe n =>
-    have : hittingAfter (sigmaHistory O X Y) S 0 ⁻¹' {WithTop.some n} =
+    have : (fun ω ↦ Function.hittingAfter (sigmaHistory O X Y · ω) S 0) ⁻¹' {WithTop.some n} =
         sigmaHistory O X Y n ⁻¹' S ∩ ⋂ j < n, sigmaHistory O X Y j ⁻¹' Sᶜ := by
       ext ω
-      rw [Set.mem_preimage, Set.mem_singleton_iff, hittingAfter_eq_coe_iff]
+      rw [Set.mem_preimage, Set.mem_singleton_iff, Function.hittingAfter_eq_coe_iff]
       simp
     rw [this]
     exact (measurable_sigmaHistory hO hX hY n hS).inter
@@ -115,14 +115,15 @@ noncomputable def stoppedHistMeasure (alg : Algorithm 𝓞 𝓐 𝓨) (env : Env
     Measure (Σ n : ℕ, Hist 𝓞 𝓐 𝓨 n) :=
   (trajMeasure alg env).map
     (stoppedValue (sigmaHistory IT.obs IT.action IT.feedback)
-      (hittingAfter (sigmaHistory IT.obs IT.action IT.feedback) S 0))
+      (fun ω ↦ Function.hittingAfter (sigmaHistory IT.obs IT.action IT.feedback · ω) S 0))
 deriving IsProbabilityMeasure
 
 /-- The law of the history stopped by `S` under any algorithm-environment sequence for `alg` and
 `env` is `stoppedHistMeasure alg env S`. -/
 lemma IsAlgEnvSeq.hasLaw_stoppedValue_sigmaHistory {P : Measure Ω} [IsProbabilityMeasure P]
     (h : IsAlgEnvSeq O X Y alg env P) (hS : MeasurableSet S) :
-    HasLaw (stoppedValue (sigmaHistory O X Y) (hittingAfter (sigmaHistory O X Y) S 0))
+    HasLaw (stoppedValue (sigmaHistory O X Y)
+        (fun ω ↦ Function.hittingAfter (sigmaHistory O X Y · ω) S 0))
       (stoppedHistMeasure alg env S) P :=
   (hasLaw_map (measurable_stoppedValue_sigmaHistory IT.measurable_obs IT.measurable_action
     IT.measurable_feedback

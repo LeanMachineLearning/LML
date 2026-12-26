@@ -105,7 +105,7 @@ instance [∀ η : Kernel α β, Decidable (IsSFiniteKernel η)]
 lemma sub_apply_eq_zero_iff_le [∀ η : Kernel α β, Decidable (IsSFiniteKernel η)]
     [IsFiniteKernel κ] [IsFiniteKernel η] (a : α) : (κ - η) a = 0 ↔ κ a ≤ η a := by
   simp_rw [sub_apply_eq_rnDeriv_add_singularPart,
-    add_eq_zero_iff_of_nonneg (Measure.zero_le _) (Measure.zero_le _)]
+    add_eq_zero_iff_of_nonneg_left (Measure.zero_le _) (Measure.zero_le _)]
   refine ⟨fun h ↦ ?_, fun h ↦ ?_⟩
   · rw [Kernel.withDensity_apply _ (by fun_prop), withDensity_eq_zero_iff (by fun_prop)] at h
     rw [singularPart_eq_zero_iff_absolutelyContinuous κ η a] at h

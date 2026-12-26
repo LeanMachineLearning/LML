@@ -24,8 +24,6 @@ relation between (conditional) independence and conditional distributions.
 
 * `CondIndepFun.of_measurable`: if `Y` and `Z` are conditionally independent, then so are any
   `Y'` measurable with respect to `σ(Y)` and any `Z'` measurable with respect to `σ(Z)`.
-* `indepFun_iff_condDistrib_ae_eq_const`: `X` and `Y` are independent iff the conditional
-  distribution of `Y` given `X` is a.e. constant.
 * `condIndepFun_of_exists_condDistrib_prod_ae_eq_prodMkRight`: `Y` is conditionally independent of
   `X` given `Z` if the conditional distribution of `Y` given `(Z, X)` depends only on `Z`.
 * `cond_of_condIndepFun`: if `Y` and `X` are conditionally independent given `Z`, then the law of
@@ -147,13 +145,6 @@ lemma condDistrib_ae_eq_of_indepFun (h : IndepFun X Y μ) (hX : AEMeasurable X �
   refine condDistrib_ae_eq_of_measure_eq_compProd hX hY ?_
   simp only [Measure.compProd_const]
   exact (indepFun_iff_map_prod_eq_prod_map_map hX hY).mp h
-
-lemma indepFun_iff_condDistrib_ae_eq_const (hX : AEMeasurable X μ) (hY : AEMeasurable Y μ) :
-    IndepFun X Y μ ↔ condDistrib Y X μ =ᵐ[μ.map X] Kernel.const β (μ.map Y) := by
-  refine ⟨fun h ↦ condDistrib_ae_eq_of_indepFun h hX hY, fun h ↦ ?_⟩
-  rw [indepFun_iff_map_prod_eq_prod_map_map hX hY, ← compProd_map_condDistrib hX hY,
-    Measure.compProd_congr h]
-  simp
 
 omit [StandardBorelSpace Ω'] [Nonempty Ω'] in
 lemma condIndepFun_of_exists_condDistrib_prod_ae_eq_prodMkRight

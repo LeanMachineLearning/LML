@@ -10,28 +10,28 @@ public import Mathlib.Probability.Process.HittingTime
 /-!
 # Hitting times
 
-Characterization of the event `hittingAfter u s n ω = i`.
+Characterization of `Function.hittingAfter f A t₀ = t`.
 -/
 
 @[expose] public section
 
-namespace MeasureTheory
+namespace Function
 
-variable {Ω β ι : Type*} [ConditionallyCompleteLinearOrder ι] [WellFoundedLT ι]
-  {u : ι → Ω → β} {s : Set β} {n i : ι} {ω : Ω}
+variable {E ι : Type*} [ConditionallyCompleteLinearOrder ι] [WellFoundedLT ι]
+  {f : ι → E} {A : Set E} {t₀ t : ι}
 
 lemma hittingAfter_eq_coe_iff :
-    hittingAfter u s n ω = i ↔ n ≤ i ∧ u i ω ∈ s ∧ ∀ j ∈ Set.Ico n i, u j ω ∉ s := by
+    hittingAfter f A t₀ = t ↔ t₀ ≤ t ∧ f t ∈ A ∧ ∀ s ∈ Set.Ico t₀ t, f s ∉ A := by
   constructor
   · intro h
-    have h_le := le_hittingAfter (u := u) (s := s) (n := n) ω
-    have h_mem := hittingAfter_mem_set_of_ne_top (u := u) (s := s) (n := n) (ω := ω) (by simp [h])
+    have h_le := start_le_hittingAfter f A t₀
+    have h_mem := hittingAfter_mem_of_ne_top (f := f) (A := A) (t₀ := t₀) (by simp [h])
     rw [h] at h_le h_mem
     exact ⟨mod_cast h_le, h_mem,
-      fun j hj ↦ notMem_of_lt_hittingAfter (h ▸ mod_cast hj.2) hj.1⟩
-  · rintro ⟨hni, his, h⟩
-    refine le_antisymm (hittingAfter_le_of_mem hni his) (not_lt.1 fun hlt ↦ ?_)
-    obtain ⟨j, hj, hjs⟩ := hittingAfter_lt_iff.1 hlt
-    exact h j hj hjs
+      fun s hs ↦ notMem_of_lt_hittingAfter hs.1 (h ▸ mod_cast hs.2)⟩
+  · rintro ⟨ht, hA, h⟩
+    refine le_antisymm (hittingAfter_le_of_mem ht hA) (not_lt.1 fun hlt ↦ ?_)
+    obtain ⟨s, hs, hsA⟩ := hittingAfter_lt_iff.1 hlt
+    exact h s hs hsA
 
-end MeasureTheory
+end Function

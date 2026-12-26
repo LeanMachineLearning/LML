@@ -662,8 +662,9 @@ lemma hasCondDistrib_action' (alg : Algorithm Unit 𝓐 𝓡) (ν : Kernel 𝓐 
     HasCondDistrib (action alg n) (hist alg · n) ((alg.policy n).sectL ()) (arrayMeasure ν) := by
   have hU : HasCondDistrib (fun ω ↦ ω.1 n) (fun ω ↦ (hist alg ω n, hist alg ω n))
       (Kernel.const _ volume) (arrayMeasure ν) :=
-    ((indepFun_fst_hist alg ν n).symm.comp (measurable_id.prodMk measurable_id)
-      measurable_id).hasCondDistrib_const (by fun_prop) (hasLaw_fst_apply_arrayMeasure ν n)
+    (indepFun_iff_hasCondDistrib_const_of_hasLaw (by fun_prop)
+      (hasLaw_fst_apply_arrayMeasure ν n)).1
+      ((indepFun_fst_hist alg ν n).symm.comp (measurable_id.prodMk measurable_id) measurable_id)
   have h := ((hasCondDistrib_self (X := (hist alg · n)) (by fun_prop)).compProd hU).comp_left
     (measurable_algFunction alg n)
   have h_ker : (alg.policy n).sectL () = (Kernel.id ⊗ₖ Kernel.const _ volume).map

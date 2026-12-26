@@ -145,8 +145,10 @@ lemma ae_forall_memLp_exp_mul (h : HasSubexponentialMGF X V b κ ν) (p : ℝ≥
   have hmeas : AEStronglyMeasurable (fun ω ↦ exp (t * X ω)) (κ ω') :=
     continuous_exp.comp_aestronglyMeasurable (hm.const_mul t)
   by_cases hp : p = 0
-  · simp [hp, hmeas]
-  rw [memLp_iff, eLpNorm_lt_top_iff_lintegral_rpow_eNorm_lt_top (mod_cast hp) (by simp) hmeas,
+  · have : IsFiniteMeasure (κ ω') := by simpa [integrable_const_iff] using hi 0 (by simp)
+    simp [hp, hmeas]
+  rw [memLp_iff_eLpNorm_of_ne_zero (mod_cast hp),
+    eLpNorm_lt_top_iff_lintegral_rpow_eNorm_lt_top (mod_cast hp) (by simp) hmeas,
     ENNReal.coe_toReal]
   have hf := (hi (p * t) ht).lintegral_lt_top
   convert! hf using 3 with ω
@@ -160,8 +162,11 @@ lemma memLp_exp_mul (h : HasSubexponentialMGF X V b κ ν) {t : ℝ} (p : ℝ≥
   have hmeas : AEStronglyMeasurable (fun ω ↦ exp (t * X ω)) (κ ∘ₘ ν) :=
     continuous_exp.comp_aestronglyMeasurable (h.aestronglyMeasurable.const_mul t)
   by_cases hp0 : p = 0
-  · simp [hp0, hmeas]
-  rw [memLp_iff, eLpNorm_lt_top_iff_lintegral_rpow_eNorm_lt_top (mod_cast hp0) (by simp) hmeas]
+  · have : IsFiniteMeasure (κ ∘ₘ ν) := by
+      simpa [integrable_const_iff] using h.integrable_exp_mul 0 (by simp)
+    simp [hp0, hmeas]
+  rw [memLp_iff_eLpNorm_of_ne_zero (mod_cast hp0),
+    eLpNorm_lt_top_iff_lintegral_rpow_eNorm_lt_top (mod_cast hp0) (by simp) hmeas]
   simp only [ENNReal.coe_toReal]
   have h' := (h.integrable_exp_mul (p * t) ht).2
   rw [hasFiniteIntegral_def] at h'
