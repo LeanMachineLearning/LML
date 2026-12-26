@@ -517,12 +517,12 @@ lemma stepsUntil_eq_leastGE (a : 𝓐) (hm : m ≠ 0) :
     stepsUntil A a m = leastGE (fun n (ω : Ω) ↦ pullCount A a (n + 1) ω) m := by
   ext ω
   rw [leastGE]
-  cases h : hittingAfter (fun n ω ↦ pullCount A a (n + 1) ω) (Set.Ici m) ⊥ ω with
+  cases h : Function.hittingAfter (fun n ↦ pullCount A a (n + 1) ω) (Set.Ici m) ⊥ with
   | top =>
-    rw [hittingAfter_eq_top_iff] at h
+    rw [Function.hittingAfter_eq_top_iff] at h
     exact stepsUntil_eq_top_iff.2 fun s hs ↦ h s bot_le (by simp [hs])
   | coe n =>
-    rw [hittingAfter_eq_coe_iff] at h
+    rw [Function.hittingAfter_eq_coe_iff] at h
     simp only [Set.mem_Ici, Set.mem_Ico, Nat.bot_eq_zero, zero_le, true_and, not_le] at h
     -- the count increases by at most one at each step, so it reaches `m` exactly at time `n`
     refine (stepsUntil_eq_iff n).2 ⟨le_antisymm ?_ h.1, h.2⟩
@@ -535,7 +535,7 @@ lemma stepsUntil_mono (a : 𝓐) (ω : Ω) {n m : ℕ} (hn : n ≠ 0) (hnm : n �
     stepsUntil A a n ω ≤ stepsUntil A a m ω := by
   rw [stepsUntil_eq_leastGE a hn, stepsUntil_eq_leastGE a (by lia)]
   simp_rw [leastGE]
-  exact hittingAfter_anti (fun n ω ↦ (pullCount A a (n + 1) ω)) 0 (fun x ↦ by grind) ω
+  exact Function.hittingAfter_set_antitone (fun n ↦ pullCount A a (n + 1) ω) 0 (fun x ↦ by grind)
 
 section Measurability
 

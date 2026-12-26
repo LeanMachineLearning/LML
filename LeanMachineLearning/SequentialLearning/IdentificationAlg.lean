@@ -88,9 +88,10 @@ belongs to the stopping rule `A.stopSet` (`⊤` if there is none). -/
 noncomputable def stoppingTime (A : IdentAlg 𝓞 𝓐 𝓨 𝓓)
     (O : ℕ → Ω → 𝓞) (X : ℕ → Ω → 𝓐) (Y : ℕ → Ω → 𝓨) :
     Ω → WithTop ℕ :=
-  hittingAfter (sigmaHistory O X Y) A.stopSet 0
+  fun ω ↦ Function.hittingAfter (sigmaHistory O X Y · ω) A.stopSet 0
 
-lemma stoppingTime_def : A.stoppingTime O X Y = hittingAfter (sigmaHistory O X Y) A.stopSet 0 := rfl
+lemma stoppingTime_def :
+    A.stoppingTime O X Y = fun ω ↦ Function.hittingAfter (sigmaHistory O X Y · ω) A.stopSet 0 := rfl
 
 /-- The history of the rounds played by an identification algorithm `A`, as a history of variable
 length: the history stopped at `A.stoppingTime O X Y`
@@ -130,7 +131,7 @@ lemma isStoppingTime_stoppingTime (A : IdentAlg 𝓞 𝓐 𝓨 𝓓) {alg : Algo
 
 lemma stoppedHist_mem_stopSet_of_ne_top {ω : Ω} (h : A.stoppingTime O X Y ω ≠ ⊤) :
     A.stoppedHist O X Y ω ∈ A.stopSet :=
-  hittingAfter_mem_set_of_ne_top h
+  Function.hittingAfter_mem_of_ne_top h
 
 /-- The history at the stopping time of any run of `A` in `env` has law
 `stoppedHistMeasure A.alg env A.stopSet`. -/
