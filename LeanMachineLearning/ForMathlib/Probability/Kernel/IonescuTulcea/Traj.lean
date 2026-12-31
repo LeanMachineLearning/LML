@@ -96,11 +96,11 @@ lemma hasLaw_Iic_of_forall_hasCondDistrib'
     rw [← Kernel.comp_assoc]
     congr
     rw [Kernel.deterministic_comp_eq_map, partialTraj_succ_self, IicSuccProd_symm]
-    rw [MeasurableEquiv.coe_trans, MeasurableEquiv.coe_prodCongr]
+    rw [MeasurableEquiv.coe_trans, MeasurableEquiv.coe_prodCongr']
     rw [Kernel.map_comp_right _ (by fun_prop) (by fun_prop),
       ← Kernel.map_prod_map _ _ (by fun_prop) (by fun_prop)]
     congr
-    simp [MeasurableEquiv.coe_refl]
+    simp [MeasurableEquiv.coe_refl']
 
 lemma hasLaw_Iic_of_forall_hasCondDistrib {Y : (n : ℕ) → Ω → X n} (h0 : HasLaw (Y 0) μ₀ P)
     (h_condDistrib : ∀ n, HasCondDistrib (Y (n + 1)) (fun ω ↦ fun i : Iic n ↦ Y i ω) (κ n) P)
