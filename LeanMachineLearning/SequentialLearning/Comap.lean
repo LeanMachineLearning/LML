@@ -355,7 +355,7 @@ lemma Algorithm.policyZero_congr (alg : Algorithm 𝓞 𝓐 𝓨) (e𝓞 : 𝓞 
 lemma Algorithm.congr_refl (alg : Algorithm 𝓞 𝓐 𝓨) :
     alg.congr (.refl 𝓞) (.refl 𝓐) (.refl 𝓨) = alg := by
   ext n : 2
-  simp [MeasurableEquiv.symm_refl, MeasurableEquiv.coe_refl]
+  simp [MeasurableEquiv.symm_refl, MeasurableEquiv.coe_refl']
 
 lemma Algorithm.congr_congr (alg : Algorithm 𝓞 𝓐 𝓨) (e𝓞 : 𝓞 ≃ᵐ 𝓞') (e𝓐 : 𝓐 ≃ᵐ 𝓐')
     (e𝓨 : 𝓨 ≃ᵐ 𝓨') (f𝓞 : 𝓞' ≃ᵐ 𝓞'') (f𝓐 : 𝓐' ≃ᵐ 𝓐'') (f𝓨 : 𝓨' ≃ᵐ 𝓨'') :
@@ -425,8 +425,8 @@ lemma Environment.feedbackZero_congr (env : Environment 𝓞 𝓐 𝓨) (e𝓞 :
 lemma Environment.congr_refl (env : Environment 𝓞 𝓐 𝓨) :
     env.congr (.refl 𝓞) (.refl 𝓐) (.refl 𝓨) = env := by
   ext n : 2
-  · simp [MeasurableEquiv.symm_refl, MeasurableEquiv.coe_refl]
-  · simp [MeasurableEquiv.symm_refl, MeasurableEquiv.coe_refl]
+  · simp [MeasurableEquiv.symm_refl, MeasurableEquiv.coe_refl']
+  · simp [MeasurableEquiv.symm_refl, MeasurableEquiv.coe_refl']
 
 lemma Environment.congr_congr (env : Environment 𝓞 𝓐 𝓨) (e𝓞 : 𝓞 ≃ᵐ 𝓞') (e𝓐 : 𝓐 ≃ᵐ 𝓐')
     (e𝓨 : 𝓨 ≃ᵐ 𝓨') (f𝓞 : 𝓞' ≃ᵐ 𝓞'') (f𝓐 : 𝓐' ≃ᵐ 𝓐'') (f𝓨 : 𝓨' ≃ᵐ 𝓨'') :
