@@ -16,7 +16,7 @@ concurrency:
 
 # Sets permissions of the GITHUB_TOKEN to allow deployment to GitHub Pages
 permissions:
-  contents: write         # The dataset's release, and the provenance ledger's branch (the referee site step)
+  contents: write         # The dataset's release
   pages: write            # Write access to GitHub Pages
   id-token: write         # Write access to ID tokens
   issues: write           # Write access to issues
@@ -42,11 +42,6 @@ jobs:
 
       - name: Checkout project
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          # Load-bearing for provenance, not just a convenience: the provenance ledger dates what
-          # changed with git, and at the default `fetch-depth: 1` the whole library would date from
-          # the single fetched commit.
-          fetch-depth: 0 # Fetch all history for all branches and tags
 
       - name: Build and lint project
         uses: leanprover/lean-action@ba3fdfe5c4476c925da13bf11a005ddb47e47aee # v1.7.1
@@ -56,41 +51,40 @@ jobs:
           lint: true
           mk_all-check: true
 
-      # Statlib whole, not only the modules LML imports: the referee site's dataset has it as a second
-      # root, so that a review of any Statlib declaration filed in LeanMachineLearning/LML-evidence (the
-      # library site, leanmachinelearning.org/library, sends them there) finds it in LML's dataset.
+      # Statlib whole, not only the modules LML imports: the dataset has it as a second root, so that
+      # a review of any Statlib declaration filed in LeanMachineLearning/LML-evidence (the library
+      # site, leanmachinelearning.org/library, sends them there) finds it in LML's dataset.
       - name: Build Statlib
         if: github.event_name != 'pull_request'
         run: lake build Statlib
 
-      # The referee site, by referee-site (LeanTrustBuilders). The action extracts the dataset with
-      # the newest trust-extract release for this project's lean-toolchain (there is one for each
-      # toolchain Mathlib moves to) and publishes it as the release `dataset-<commit12>`; records
-      # the build in the provenance ledger, on the branch `trust-ledger`; and builds the site
-      # against the previous build, with the reviews of the evidence store
-      # LeanMachineLearning/LML-evidence and of the stores it imports.
-      #
-      # Pinned to a tag: referee-site's releases pin the evidence-core and evidence-store releases
-      # they were tested with, so this build changes only when the tag here does.
-      - name: Build the referee site
-        id: referee
+      # LML's dataset, by trust-extract (LeanTrustBuilders): the newest release for this project's
+      # lean-toolchain (there is one for each toolchain Mathlib moves to) extracts it, and the action
+      # publishes it as the release `dataset-<commit12>`. The evidence store
+      # LeanMachineLearning/LML-evidence finds in it the declarations that reviews are about. The
+      # declarations and their reviews are shown by the library site
+      # (https://leanmachinelearning.org/library/), which extracts LML itself, with LMLExplore.
+      - name: Name the dataset
+        id: dataset
         if: github.event_name != 'pull_request'
-        uses: LeanTrustBuilders/referee-site@v0.26.0
+        run: echo "tag=dataset-${GITHUB_SHA:0:12}" >> "$GITHUB_OUTPUT"
+
+      - name: Extract and publish the dataset
+        if: github.event_name != 'pull_request'
+        uses: LeanTrustBuilders/extractor/extract@019f761c176d9d891e37b3ddc44b4b16c8ffc32d # v0.21.3-lean-v4.38.0-rc2
         with:
           # Two roots: LML and Statlib extracted as one project (Statlib's reviews are filed in
-          # LML-evidence); the site itself stays LML's, with what its statements rest on (--modules).
+          # LML-evidence).
           root: LeanMachineLearning Statlib
-          args: --modules LeanMachineLearning
-          # An editorial claim, not a derived fact: it says whoever publishes this site vouches for
-          # Mathlib and everything under it. Drop it and every upstream package counts as unaudited.
-          trust: mathlib
-          # The dataset follows dependencies into Mathlib and Lean core, so that the site shows
-          # what LML rests on there, and the reviews of those declarations in imported stores.
-          extract-args: --upstream-closure term
+          repo: ${{ github.repository }}
+          # The dataset follows dependencies into Mathlib and Lean core, so that reviews of what LML
+          # rests on there find it.
+          args: --upstream-closure term
           # Lean's kernel checks that each declaration's dependency closure is all it needs, proofs
           # included (seconds on this library).
           check: meaning term
-          evidence: LeanMachineLearning/LML-evidence
+          publish: ${{ steps.dataset.outputs.tag }}
+          title: LeanMachineLearning ${{ github.sha }}
 
       - name: Build API documentation
         uses: leanprover-community/docgen-action@7b5b9a1822650bd45aaeb4182d94bceba2030f89 # 2026-04-14
@@ -99,16 +93,6 @@ jobs:
           blueprint: false
           build-page: false
           deploy: false
-
-      # After the docs step, which writes into the same folder. That step only ever adds, so the
-      # order is not load-bearing — but copying last keeps the referee output out of reach of
-      # anything else that writes there.
-      - name: Add the referee site to the home page
-        if: github.event_name != 'pull_request'
-        run: |
-          set -euo pipefail
-          mkdir -p home_page/exposition
-          cp -r "${{ steps.referee.outputs.site }}/." home_page/exposition/
 
       - name: "Upload website (API documentation and home page)"
         if: github.event_name != 'pull_request'
